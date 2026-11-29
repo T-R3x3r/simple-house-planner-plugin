@@ -1,13 +1,61 @@
 ---
 name: design-house
-description: Design a house or apartment from a brief with Simple House Planner, floor by floor, and show it in the editor. Use when someone asks for a new floor plan or house.
+description: Design a house or apartment with Simple House Planner and show it in the editor, finished like a show home even from a one-line request. Use when someone asks for a new floor plan or house, such as "a Swedish house" or "a small beach house".
 ---
 
 # Design a house
 
 Tools: `create_project`, `edit_project`, `describe_plan`, `query_project`, `search_furniture`, `open_editor`, `undo_change`.
 
-1. Read `plan.brief()` when you work on a plan someone started: it holds their answers and their wishes in `notes`, and the project already holds a first version built from them, which you improve rather than replace. Ask only for what the brief leaves open: the number of floors, bedrooms and bathrooms, the rough size or plot, the roof shape (gable, hip, shed or flat), and the town where the house stands.
+## A finished house from a short request
+
+A request of a few words gets a house that looks finished at first sight: every room furnished, the facade in the region's style, a planted garden, a street with a car in front, and lights. Do not ask questions first. Choose for the person, build, and at the end say in two or three lines what you chose (size, rooms, style) and that they can ask for any change. Ask first only when the person says they want to decide.
+
+1. **Read the request.** Take everything it names: a region or town, a style, the number of floors, bedrooms and bathrooms, a size, a pool, a garage, a view. Fill the rest from the region below. Without a region, take the country of the person's language. Without a size, take 2 floors, 3 bedrooms, 2 bathrooms and 140 m² (a cabin or a tiny house: 1 floor, 1 to 2 bedrooms, 40 to 70 m²; a villa: 4 to 5 bedrooms, 250 to 350 m²).
+2. **Start the plan.** `create_project` with a short title such as "Swedish family house", then `open_editor` once with its `project_id`.
+3. **Build and style it in one `edit_project` script:**
+   - `plan.info({latitude, longitude})` of the town, or of the region's main city, so that the sun and the shadows fall as they do there.
+   - `const h = plan.house({...})` with the brief fields: `floors`, `bedrooms`, `bathrooms`, `area` (m²), `kitchen` (open or separate), `office`, `roof` (Gable, Hip, Shed or Flat), `plot` ([width along the street, depth] in mm, at least 2.5 times the house's width and 3 times its depth), `site` (flat, slope or water) with `slope` and `downhill`, `patio`, `pool`, `beds`, `fence`, `parking` (garage or carport), `basement`, `roofTerrace`, `porch`, `cladding` (render, siding or wood), and `notes` with the person's words. It builds the rooms, doors, windows, stair, roof, the furniture of every room and the garden.
+   - Restyle it for the region with the IDs it returns: `for (const w of h.outsideWalls) plan.set(w, {finish, color})`, `for (const r of h.roofs) plan.set(r, {finish, color, trimColor, gableFinish, gableColor})`, and `for (const o of [...h.windows, ...h.doors]) plan.set(o, {frameColor})`.
+   - `plan.site({winter: "snow"})` for a snowy region, or `{ground: "desert-sand"}` for a desert.
+   - `return h` to get the rectangles for the next step.
+4. **Finish the outside in a second script,** by the rectangles `h.plot`, `h.house`, `h.patio` and `h.driveway` (`{min: [x, y], max: [x, y]}`). The street runs along the plot's lower edge (its smallest y), and the back garden lies toward +y. Keep every new piece off the house, the patio, the driveway and the path, and inside the plot.
+   - The street: `plan.surface(0, "sidewalk", [x0 - 4000, y0 - 2000], [x1 + 4000, y0])` and `plan.surface(0, "road", [x0 - 4000, y0 - 9000], [x1 + 4000, y0 - 2000])`, with `x0, y0` and `x1` from `h.plot`, and a `street_lamp` on the sidewalk.
+   - The front: a car on the driveway (`car_suv`, `car_sedan`, `car_hatchback` or `car_pickup`, repainted with `{paint}`), a `mailbox` by the gate, `wall_lantern`s beside the front door with `plan.against`, and `path_light`s along the path.
+   - The back: garden furniture beside the patio (`outdoor_sofa`, `fire_table` or `garden_table` and `garden_chair`s, `parasol`, two `sun_lounger`s on the lawn), `string_lights` over the patio, a `barbecue` or an `outdoor_kitchen`, and one feature that suits the region and the plot: a deck, a `fire_pit`, a `hot_tub`, a `pergola`, a pool with `pool_light`s, or a meadow with `{grassLength: 400}`.
+   - Planting: 4 to 8 trees of the region along the plot's sides and back, shrubs and `flowers` near the house, and a bed with `{plants, edging}` along the patio or the fence.
+5. **Look at the result.** Read the warnings and the picture of the 3D view after each script. Fix what looks wrong: pieces that stand in each other, a car off the driveway, an empty corner of the plot.
+6. **Answer briefly:** what you built and chose, and two or three ideas the person may want next (another room, a pool, a different facade, an AI rendering).
+
+### Styles by region
+
+Use these when the person names a region but no style; follow the person's words where they differ. Colors are #rrggbb; tinted finishes (`render`, `paint`, `siding-painted`, `metal-sheet`) take a color.
+
+| Region                                      | Brief                                                              | Walls, roof and frames                                                                                                                                       | Garden and extras                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Sweden, Norway                              | Gable, 2 floors, `cladding: "siding"`, `porch: true`               | `siding-painted` in falu red `#8a2b1f`, ochre `#c9932f` or white; roof `dark-tiles` or `metal-sheet` `#2b2b2b`; trim, gable color and frames white `#f4f1ea` | `tree_birch`, `tree_conifer`, a wooden deck, a meadow, snow                 |
+| Finland                                     | as Sweden                                                          | `siding-painted` gray `#9aa3a6` or yellow `#d8b84a`, white trim                                                                                              | birches and pines, a lake site (`site: "water"`) when the request names one |
+| Denmark, Netherlands                        | Gable, 1 to 2 floors                                               | `brick-red` or `brick-old`; roof `dark-tiles`; frames white or black `#232527`; large windows                                                                | hedges, `tree_deciduous`, flowers along the path                            |
+| Germany, Austria, Switzerland               | Gable, 2 floors, `cladding: "render"`, `parking: "carport"`        | `render` white `#f2efe8`; roof `clay-tiles`; frames anthracite `#3a3d40`                                                                                     | `tree_fruit`, raised beds (`planter`), a lawn, a hedge                      |
+| United Kingdom, Ireland                     | Gable or Hip, 2 floors                                             | `brick-red`; roof `slate`; frames white                                                                                                                      | a hedge, a lawn, `tree_deciduous`, flowers by the door                      |
+| United States (suburb)                      | 2 floors, `parking: "garage"`, `porch: true`, `cladding: "siding"` | `siding-painted` white, gray `#8f9499` or sage `#9aa68a`; roof `dark-tiles`; frames white or black                                                           | an open front lawn, `tree_deciduous`, an SUV or a pickup                    |
+| US farmhouse                                | Gable, `porch: true`, `cladding: "siding"`                         | `siding-painted` white; roof `metal-sheet` `#2f3336`; frames black                                                                                           | porch chairs, `tree_deciduous`, a pickup                                    |
+| Canada, mountains, Alps                     | Gable, `cladding: "wood"`                                          | `siding-wood`; roof `dark-tiles` or `metal-sheet`; frames dark                                                                                               | `tree_conifer`, snow, a `hot_tub`                                           |
+| Spain, Portugal, Italy, Greece              | Hip or Gable, 1 to 2 floors, `cladding: "render"`, `pool: true`    | `render` white `#f5f2ea` or ochre `#d9a35c`; roof `barrel-tiles` or `clay-tiles`; frames green `#3f5a4c`, blue `#2f5d8a` or wood brown                       | `tree_olive`, `tree_cypress`, terracotta paving, a `pergola`, a pool        |
+| France                                      | Gable or Hip, 2 floors, `cladding: "render"`                       | `render` cream `#ece3cf`; roof `clay-tiles` or `slate`; frames white, gray-blue `#7d8fa0` or sage                                                            | `tree_fruit`, a gravel terrace, a `parasol`                                 |
+| Australia, New Zealand                      | Hip, 1 floor, `pool: true`, `porch: true`                          | `render` white or `siding-painted`; roof `metal-sheet` `#5d6266`                                                                                             | `palm_fan`, `agave`, a pool, a barbecue                                     |
+| Gulf, Middle East                           | Flat, 2 floors, `pool: true`                                       | `render` sand `#d8c3a0`; frames bronze `#5b4a3a`                                                                                                             | `palm_date`, `agave`, `{ground: "desert-sand"}`, a pool with lights         |
+| Tropics (Singapore, Brazil, Thailand, Bali) | Hip or Flat, 2 floors, `pool: true`                                | `render` white; roof `dark-tiles`; frames black or wood                                                                                                      | `palm_fan`, `bamboo`, a pool, a `daybed`                                    |
+| Mexico, Southwest US                        | Flat, 1 floor                                                      | `render` terracotta `#c46a45`, ochre or white                                                                                                                | `cactus`, `agave`, `{ground: "dry-earth"}`                                  |
+| Japan                                       | Gable or Hip, 2 floors, small plot                                 | `siding-wood` or `render` white; roof `dark-tiles`; frames dark                                                                                              | gravel, pruned `tree_deciduous`, `bamboo`                                   |
+
+A region also has its rooms: a sauna beside the bathroom in Finland and Sweden, a mudroom at the back door where winters are cold, an outdoor kitchen where summers are warm, and a garage for two cars in the US. When the house has a room that fits, rename its marker with `plan.set(room, {name})`.
+
+## Building by hand
+
+Build by hand what `plan.house` cannot make: a round house, a courtyard house, an L-shaped wing, a person's own sketch or exact room sizes, or a change to a plan that has elements already.
+
+1. Read `plan.brief()` when you work on a plan someone started: it holds their answers and their wishes in `notes`, and the project already holds a first version built from them, which you improve rather than replace.
 2. Plan the rooms on paper first: a rectangle for the outline and the inner walls that split it, with hallways at least 1000 mm wide.
 3. Call `create_project` with a short title, then `open_editor` with its `project_id`, so that the person watches the house grow. Build the ground floor with one `edit_project` call:
    - `plan.info({latitude, longitude})` with the site's place from the town or address the person gave, so that the 3D view's sun and shadows fall as they do there; `describe_plan` names the place and its time zone,
