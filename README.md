@@ -29,7 +29,7 @@ In the Claude apps and ChatGPT, add Simple House Planner from the connector or p
 ## What the plugin contains
 
 - **A connector** to the Simple House Planner MCP server at `https://simplehouseplanner.com/mcp`. Its tools create, change, describe, rename and delete plans in your account, search the furniture catalog, and open the plan in an editor in the chat. Building calculators answer questions about stairs, square footage, flooring, paint, concrete, decks, fences, roofs and more.
-- **Skills** that guide the assistant through common tasks: `setup`, `design-house`, `furnish-room`, `plan-from-sketch` and `review-plan`.
+- **Skills** that guide the assistant through common tasks: `setup`, `design-house`, `furnish-room`, `plan-from-sketch`, `room-from-photo`, `render-house` and `review-plan`.
 
 The plugin has no hooks, commands, agents or local programs, and it runs nothing on your computer.
 
@@ -37,7 +37,7 @@ The plugin has no hooks, commands, agents or local programs, and it runs nothing
 
 The calculators and the furniture catalog work without an account. Your plans need a free account: the first time a tool needs it, you sign in at simplehouseplanner.com with Google, an email link or a passkey, and signing in the first time creates the account. You can disconnect the assistant from your account settings at any time.
 
-The server receives what the assistant sends to its tools, such as plan titles and the short scripts that change a plan, and it stores your plans in your account. The editor in the chat loads from simplehouseplanner.com and connects only to it. The plugin sends nothing to any other service. The [privacy policy](https://simplehouseplanner.com/privacy/) says what is stored, for how long, and how to delete it.
+The server receives what the assistant sends to its tools, such as plan titles and the short scripts that change a plan, and it stores your plans in your account. Photos of a room that you attach in the chat stay with the assistant: the tools receive only the sizes, finishes and furniture that it reads from them. The editor in the chat loads from simplehouseplanner.com and connects only to it. The plugin sends nothing to any other service. The [privacy policy](https://simplehouseplanner.com/privacy/) says what is stored, for how long, and how to delete it.
 
 ## Support
 
