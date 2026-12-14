@@ -1,18 +1,6 @@
 # Simple House Planner
 
-Floor plan maker and 3D house design for Claude. Describe a home, share a sketch, or share a floor plan image, and Claude draws an editable house plan to scale, floor by floor, in your account. You watch it grow in 2D and 3D, and you can change every wall, door, window and piece of furniture by hand.
-
-## What you can do
-
-- **Design a house plan from a description.** Houses, apartments, cabins, offices, extensions and garages, with rooms, walls, doors, windows, stairs, roofs and a finished site. Claude chooses details that suit the place, and you change whatever you like.
-- **Turn a sketch or a floor plan image into an editable plan.** Share a drawing, a blueprint or a real estate floor plan, with one length that you know. Claude traces the walls, openings and rooms to scale and checks the room areas against the printed numbers.
-- **Furnish and style rooms.** Kitchens, bathrooms, bedrooms and living rooms, with a furniture catalog, interior design styles, finishes and lighting. Claude can also rebuild a room from photos.
-- **See it in 2D and 3D.** A floor plan view, a 3D view, cutaways with the roof off, a walk-through, and the sun and daylight for the location.
-- **Design the garden and the site.** Driveway, terrace, trees, plants and ground levels, from a survey if you have one.
-- **Plan building systems.** HVAC and ventilation, electrical wiring, lighting, plumbing, data and irrigation on separate layers, with equipment linked across floors, as concept layouts for a professional to review.
-- **Check the plan.** The planner finds rooms that do not work, furniture in the way of a door, and solids that overlap in 3D.
-- **Print and share drawings.** PDF sheets to scale, and files for CAD and BIM programs.
-- **Answer building questions.** 25 calculators for stairs, ramps, flooring, paint, wallpaper, concrete, gravel, pavers, bricks, decks, fences, drywall, insulation, roofing, roof pitch, wall framing, BTU, pool volume, window size, floor area, plan scale, and the size of beds, sofas, dining tables and rugs.
+Design houses, apartments, offices and gardens with your assistant. Simple House Planner draws floor plans to scale, floor by floor, with walls, doors, windows, stairs, roofs, furniture, the garden and the site, and shows them in 2D and 3D. The planner checks each step for what you would notice walking through it, such as furniture in the way through a door, and the assistant fixes it.
 
 Your plans are stored in your Simple House Planner account. Open them at [simplehouseplanner.com](https://simplehouseplanner.com/) to change them by hand, and export them as PNG, SVG, PDF sheets to scale, DXF, DWG and IFC.
 
