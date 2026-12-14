@@ -1,8 +1,8 @@
 {
   "name": "simple-house-planner",
   "displayName": "Simple House Planner",
-  "version": "1.4.0",
-  "description": "Design houses, floor plans, room layouts and gardens with Claude: to scale in 2D and 3D, with building calculators, stored in your Simple House Planner account and editable by hand.",
+  "version": "1.5.0",
+  "description": "Create editable 2D and 3D house plans from a brief, sketch or floor plan image. Design rooms, offices, gardens and building systems with Claude.",
   "author": {
     "name": "Simple House Planner",
     "email": "support@simplehouseplanner.com",
