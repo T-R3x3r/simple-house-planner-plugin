@@ -1,7 +1,7 @@
 {
   "name": "simple-house-planner",
   "displayName": "Simple House Planner",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Floor plan maker and 3D house design with Claude. Turn a description, sketch or floor plan image into an editable house plan to scale, with furniture, roofs, gardens, HVAC and electrical layouts, building calculators and DXF, DWG, IFC and PDF export.",
   "author": {
     "name": "Simple House Planner",
