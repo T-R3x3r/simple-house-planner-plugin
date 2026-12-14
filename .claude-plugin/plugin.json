@@ -1,8 +1,8 @@
 {
   "name": "simple-house-planner",
   "displayName": "Simple House Planner",
-  "version": "1.5.1",
-  "description": "Floor plan and 3D house design with Claude. Describe a home or trace a floor plan or sketch, and get an editable plan to scale. Includes offices, gardens, building systems and calculators.",
+  "version": "1.5.2",
+  "description": "Floor plan maker and 3D house design with Claude. Turn a description, sketch or floor plan image into an editable house plan to scale, with furniture, roofs, gardens, HVAC and electrical layouts, building calculators and DXF, DWG, IFC and PDF export.",
   "author": {
     "name": "Simple House Planner",
     "email": "support@simplehouseplanner.com",
@@ -16,14 +16,35 @@
   "license": "MIT",
   "keywords": [
     "floor plan",
+    "floor plan maker",
+    "floor plan generator",
     "house plan",
     "house design",
     "home design",
     "room layout",
+    "furniture layout",
     "interior design",
+    "kitchen design",
+    "bathroom design",
+    "office layout",
     "architecture",
+    "blueprint",
     "garden design",
+    "landscape design",
+    "renovation",
+    "home extension",
+    "sketch to floor plan",
+    "floor plan image",
+    "HVAC",
+    "electrical plan",
+    "plumbing",
     "3D",
-    "calculator"
+    "3D house",
+    "calculator",
+    "building calculator",
+    "DXF",
+    "DWG",
+    "IFC",
+    "CAD"
   ]
 }
