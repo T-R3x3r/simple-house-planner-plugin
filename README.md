@@ -1,6 +1,8 @@
 # Simple House Planner
 
-Design houses, apartments, offices and gardens with your assistant. Simple House Planner draws floor plans to scale, floor by floor, with walls, doors, windows, stairs, roofs, furniture, the garden and the site, and shows them in 2D and 3D. The planner checks each step for what you would notice walking through it, such as furniture in the way through a door, and the assistant fixes it.
+Floor plans and 3D house design with Claude. Describe a home, or share a floor plan or a sketch, and Claude draws it to scale, floor by floor, in your account. You see the house in 2D and 3D while it grows, and you can change it by hand at any time.
+
+It draws the walls, doors, windows, stairs, roofs, furniture, garden and site of a house, apartment, office or garden. It can turn a floor plan image or a sketch into an editable plan and check the room areas against the printed numbers. It can draw ventilation, electrical wiring, lighting, plumbing and irrigation on separate layers, and it can add custom furniture and details such as built-in cupboards. After each step the planner checks what you would notice walking through the plan, such as furniture in the way through a door, and Claude fixes it.
 
 Your plans are stored in your Simple House Planner account. Open them at [simplehouseplanner.com](https://simplehouseplanner.com/) to change them by hand, and export them as PNG, SVG, PDF sheets to scale, DXF, DWG and IFC.
 
@@ -19,16 +21,6 @@ Your plans are stored in your Simple House Planner account. Open them at [simple
 - How many stairs do I need for a 2.8 meter floor height?
 - How much paint do I need for a 4 by 5 meter room?
 
-## Install
-
-In Claude Code:
-
-```
-/plugin install simple-house-planner --marketplace T-R3x3r/simple-house-planner-plugin
-```
-
-In the Claude apps and ChatGPT, add Simple House Planner from the connector or plugin directory, or add `https://simplehouseplanner.com/mcp` as a custom connector.
-
 ## What the plugin contains
 
 - **A connector** to the Simple House Planner MCP server at `https://simplehouseplanner.com/mcp`. Its tools create, change, describe, rename and delete plans in your account, search the furniture catalog, and open the plan in an editor in the chat. The assistant can ask the open editor for a plan picture, a 3D view, a sheet preview or a list of possible overlaps. Building calculators answer questions about stairs, square footage, flooring, paint, concrete, decks, fences, roofs and more.
@@ -41,6 +33,16 @@ The plugin has no hooks, commands, agents or local programs, and it runs nothing
 The calculators and the furniture catalog work without an account. Your plans need a free account: the first time a tool needs it, you sign in at simplehouseplanner.com with Google, an email link or a passkey, and signing in the first time creates the account. You can disconnect the assistant from your account settings at any time.
 
 The server receives what the assistant sends to its tools, such as plan titles and the short scripts that change a plan, and it stores your plans in your account. For a plan or photo in the chat, the assistant can send measurements and geometry alone. If you ask it to keep a drawing as a reference and the host supports file inputs, the tool downloads a copy and stores it in the project. When the assistant inspects a view, the open editor returns a picture of the model or print preview to the chat. Tracing overlays are excluded. Saved renderings are stored with the project. The editor in the chat loads from simplehouseplanner.com and connects only to it. The plugin sends nothing to any other service. The [privacy policy](https://simplehouseplanner.com/privacy/) says what is stored, for how long, and how to delete it.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin install simple-house-planner --marketplace T-R3x3r/simple-house-planner-plugin
+```
+
+In the Claude apps and ChatGPT, add Simple House Planner from the connector or plugin directory, or add `https://simplehouseplanner.com/mcp` as a custom connector.
 
 ## Support
 

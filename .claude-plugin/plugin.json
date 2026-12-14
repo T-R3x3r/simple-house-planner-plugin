@@ -1,8 +1,8 @@
 {
   "name": "simple-house-planner",
   "displayName": "Simple House Planner",
-  "version": "1.5.0",
-  "description": "Create editable 2D and 3D house plans from a brief, sketch or floor plan image. Design rooms, offices, gardens and building systems with Claude.",
+  "version": "1.5.1",
+  "description": "Floor plan and 3D house design with Claude. Describe a home or trace a floor plan or sketch, and get an editable plan to scale. Includes offices, gardens, building systems and calculators.",
   "author": {
     "name": "Simple House Planner",
     "email": "support@simplehouseplanner.com",
